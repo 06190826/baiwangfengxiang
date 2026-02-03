@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竖排图片展示 - 卡片增强版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+
+        /* 核心：垂直排列的Flex容器 */
+        .img-gallery {
+            /* 启用Flex布局 */
+            display: flex;
+            /* 主轴设置为垂直方向，实现竖排 */
+            flex-direction: column;
+            /* 子元素水平居中 */
+            align-items: center;
+            /* 元素之间的垂直间距 */
+            gap: 24px;
+            width: 90%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 图片卡片容器 */
+        .img-card {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 100%;
+        }
+
+        /* 卡片内图片样式 */
+        .img-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 图片标题样式 */
+        .img-title {
+            text-align: center;
+            margin-top: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="img-gallery"><!DOCTYPE html>
+        <html lang="zh-CN">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>竖排图片展示 - 卡片增强版</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+        
+                body {
+                    background-color: #f5f5f5;
+                    padding: 20px 0;
+                }
+        
+                /* 核心：垂直排列的Flex容器 */
+                .img-gallery {
+                    /* 启用Flex布局 */
+                    display: flex;
+                    /* 主轴设置为垂直方向，实现竖排 */
+                    flex-direction: column;
+                    /* 子元素水平居中 */
+                    align-items: center;
+                    /* 元素之间的垂直间距 */
+                    gap: 24px;
+                    width: 90%;
+                    max-width: 700px;
+                    margin: 0 auto;
+                }
+        
+                /* 图片卡片容器 */
+                .img-card {
+                    background: #fff;
+                    padding: 12px;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                    width: 100%;
+                }
+        
+                /* 卡片内图片样式 */
+                .img-card img {
+                    width: 100%;
+                    height: auto;
+                    border-radius: 6px;
+                    object-fit: cover;
+                    display: block;
+                }
+        
+                /* 图片标题样式 */
+                .img-title {
+                    text-align: center;
+                    margin-top: 8px;
+                    color: #333;
+                    font-size: 14px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="img-gallery" id="gallery">
+                <!-- 图片将通过JS动态插入 -->
+            </div>
+        
+            <script>
+                // 定义图片文件名列表（根据您实际的图片文件名调整）
+                const imageFiles = [
+                    '1(18).jpg',
+                    '1(19).jpg',
+                    '1(20).jpg',
+                    '1(21).jpg',
+                    // 添加更多图片文件名...
+                ];
+        
+                // 动态生成图片展示
+                function generateImageGallery() {
+                    const gallery = document.getElementById('gallery');
+                    
+                    imageFiles.forEach((filename, index) => {
+                        const card = document.createElement('div');
+                        card.className = 'img-card';
+                        
+                        // 创建图片元素
+                        const img = document.createElement('img');
+                        img.src = `./picture/${filename}`;
+                        img.alt = `图片 ${index + 1}`;
+                        
+                        // 创建标题元素
+                        const title = document.createElement('p');
+                        title.className = 'img-title';
+                        title.textContent = `图片 ${filename}`;
+                        
+                        // 组装卡片
+                        card.appendChild(img);
+                        card.appendChild(title);
+                        gallery.appendChild(card);
+                        
+                        // 错误处理：如果图片加载失败
+                        img.onerror = function() {
+                            console.warn(`图片加载失败: ./picture/${filename}`);
+                            
+                            // 可选：显示占位图或错误信息
+                            this.src = 'https://via.placeholder.com/700x450/cccccc/666666?text=图片加载失败';
+                            this.alt = '图片加载失败';
+                        };
+                    });
+                }
+        
+                // 页面加载完成后执行
+                document.addEventListener('DOMContentLoaded', generateImageGallery);
+            </script>
+        </body>
+        </html>
+        <!-- 图片卡片模块 -->
+        <div class="img-card">
+            <img src="./picture/1(18).jpg" alt="风景图片1">
+            <p class="img-title">山间晨雾</p>
+        </div>
+        <div class="img-card">
+            <img src="https://picsum.photos/700/450?random=2" alt="风景图片2">
+            <p class="img-title">海岸落日</p>
+        </div>
+        <div class="img-card">
+            <img src="https://picsum.photos/700/450?random=3" alt="风景图片3">
+            <p class="img-title">森林小径</p>
+        </div>
+        <div class="img-card">
+            <img src="https://picsum.photos/700/450?random=4" alt="风景图片4">
+            <p class="img-title">城市夜景</p>
+        </div>
+    </div>
+</body>
+</html>
